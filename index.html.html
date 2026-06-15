@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pakistan Salary Tax Calculator – FY 2026-27 | Finance Bill 2026</title>
+<meta name="description" content="Free Pakistan salary income tax calculator for FY 2026-27. Accurate 8-slab structure per Finance Bill 2026. Surcharge abolished. Instant take-home, breakdown and year-on-year savings." />
+<meta property="og:title" content="Pakistan Salary Tax Calculator – FY 2026-27" />
+<meta property="og:description" content="Calculate your salary tax under the new Finance Bill 2026 slabs. 8 brackets, surcharge abolished. Free and instant." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#01411C;--green-mid:#0D7740;--green-light:#E8F5EF;--green-border:#9FE1CB;
+  --gold:#C9A84C;--page:#F5F7F5;--card:#ffffff;
+  --text:#1A1A1A;--muted:#666;--border:rgba(0,0,0,0.10);
+  --r:10px;--r-lg:16px;--shadow:0 1px 4px rgba(0,0,0,0.07),0 4px 12px rgba(0,0,0,0.04);
+}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--page);color:var(--text);font-size:15px;line-height:1.6;min-height:100vh}
+
+/* ── HEADER ── */
+.site-header{background:var(--green);padding:14px 24px}
+.site-header-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.logo-flag{font-size:18px}
+.logo-sub{opacity:.65;font-weight:400}
+.fy-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:3px 12px;font-size:11px;font-weight:500;color:#fff;letter-spacing:.04em}
+
+/* ── HERO ── */
+.hero{background:var(--green);padding:24px 24px 56px}
+.hero-inner{max-width:960px;margin:0 auto}
+.hero h1{color:#fff;font-size:1.65rem;font-weight:600;letter-spacing:-.03em;margin-bottom:6px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hero-pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:3px 12px;font-size:12px;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:5px}
+.hero-pill .dot{width:6px;height:6px;border-radius:50%;background:#4CE58E;flex-shrink:0}
+
+/* ── MAIN ── */
+main{max-width:960px;margin:-36px auto 0;padding:0 16px 56px}
+
+/* ── INPUT CARD ── */
+.input-card{background:var(--card);border-radius:var(--r-lg);padding:22px 24px 20px;box-shadow:0 4px 20px rgba(0,0,0,.1);margin-bottom:14px}
+.input-card-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:16px}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.input-wrap{position:relative}
+.input-wrap .pfx{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);font-weight:500;pointer-events:none;user-select:none}
+.input-wrap input{width:100%;padding:10px 12px 10px 42px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:17px;font-weight:500;color:var(--text);background:#FAFAFA;transition:border-color .15s,background .15s;-moz-appearance:textfield}
+.input-wrap input::-webkit-outer-spin-button,.input-wrap input::-webkit-inner-spin-button{-webkit-appearance:none}
+.input-wrap input:focus{outline:none;border-color:var(--green-mid);background:#fff;box-shadow:0 0 0 3px rgba(13,119,64,.12)}
+.field-hint{font-size:11px;color:var(--muted);margin-top:5px}
+.input-divider{display:none;border:none;border-top:1px solid var(--border);margin:4px 0}
+
+/* ── RESULT CARDS ── */
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.rc{background:var(--card);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.05)}
+.rc.accent{background:var(--green);color:#fff}
+.rc-lbl{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px;white-space:nowrap}
+.rc.accent .rc-lbl{color:rgba(255,255,255,.7)}
+.rc-val{font-size:18px;font-weight:600;letter-spacing:-.025em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.rc.accent .rc-sub{color:rgba(255,255,255,.6)}
+
+/* ── TWO-COL ── */
+.two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-bottom:14px;align-items:start}
+
+/* ── CARD ── */
+.card{background:var(--card);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.05)}
+.card-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:16px}
+
+/* ── SLAB TABLE ── */
+.slab-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.slab-tbl th{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0 6px 10px;text-align:right}
+.slab-tbl th:first-child{text-align:left;padding-left:0}
+.slab-tbl td{padding:7px 6px;border-top:1px solid rgba(0,0,0,.05);text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px}
+.slab-tbl td:first-child{text-align:left;padding-left:0;font-size:12px;color:var(--muted)}
+.slab-tbl tr.active td{background:var(--green-light);font-weight:500}
+.slab-tbl tr.active td:first-child{color:var(--green);border-radius:4px 0 0 4px;padding-left:6px;font-weight:600}
+.slab-tbl tr.active td:last-child{border-radius:0 4px 4px 0;padding-right:6px}
+.rate-badge{display:inline-block;background:var(--green-light);color:var(--green);padding:2px 7px;border-radius:4px;font-weight:600;font-size:11.5px}
+.slab-tbl tr.active .rate-badge{background:var(--green);color:#fff}
+.slab-tbl tfoot td{border-top:2px solid rgba(0,0,0,.08);padding-top:10px;font-weight:600;font-size:13px}
+.slab-tbl tfoot td:first-child{color:var(--text);font-size:12.5px;padding-left:0}
+
+/* ── DONUT ── */
+.donut-wrap{position:relative;height:180px;margin-bottom:12px}
+.donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);text-align:center;pointer-events:none}
+.donut-rate{font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.donut-lbl{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.chart-legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.donut-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.donut-stat{background:var(--green-light);border-radius:8px;padding:10px 12px}
+.donut-stat-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--green-mid);margin-bottom:3px}
+.donut-stat-val{font-size:14px;font-weight:600;color:var(--green);letter-spacing:-.02em}
+
+/* ── SAVINGS ── */
+.savings-card{background:var(--card);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.05);margin-bottom:14px}
+.savings-inner{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;margin-top:14px}
+.sav-col{text-align:center}
+.sav-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.sav-val{font-size:20px;font-weight:600;letter-spacing:-.025em}
+.sav-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.sav-arrow{font-size:18px;color:var(--border);opacity:.5}
+.sav-green{color:var(--green-mid)}
+.sav-muted{color:var(--muted)}
+.sav-saving-box{background:var(--green-light);border-radius:8px;padding:12px 16px;text-align:center}
+.sav-saving-box .sav-lbl{color:var(--green-mid)}
+.sav-saving-box .sav-val{color:var(--green)}
+.sav-saving-box .sav-sub{color:var(--green-mid);font-weight:500}
+
+/* ── INFO SECTION ── */
+.info-section{background:var(--card);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.05);margin-bottom:14px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.info-item{padding:14px;background:var(--page);border-radius:8px}
+.info-icon{font-size:20px;margin-bottom:6px}
+.info-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.info-body{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ── SLAB REFERENCE ── */
+.ref-section{background:var(--card);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.05);margin-bottom:14px}
+.ref-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.ref-slab{border-radius:8px;padding:10px 12px;border:1px solid rgba(0,0,0,.06)}
+.ref-slab-range{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+.ref-slab-rate{font-size:20px;font-weight:600;letter-spacing:-.03em}
+.ref-slab-cum{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* ── DISCLAIMER ── */
+.disclaimer{background:rgba(0,0,0,.03);border-radius:var(--r);padding:14px 18px;font-size:11.5px;color:var(--muted);line-height:1.7;margin-bottom:14px;border-left:3px solid var(--border)}
+.disclaimer strong{color:var(--text)}
+.disclaimer a{color:var(--green);text-decoration:none}
+
+/* ── FOOTER ── */
+footer{background:var(--green);color:rgba(255,255,255,.7);text-align:center;padding:24px 16px;font-size:12px;margin-top:24px}
+footer a{color:rgba(255,255,255,.9);text-decoration:none}
+footer strong{color:rgba(255,255,255,.95);font-weight:500}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .input-grid{grid-template-columns:1fr}
+  .results-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+  .savings-inner{grid-template-columns:1fr;gap:8px}
+  .sav-arrow{display:none}
+  .savings-inner .sav-col:nth-child(2){display:none}
+  .info-grid{grid-template-columns:1fr 1fr}
+  .ref-grid{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:1.3rem}
+  .rc-val{font-size:16px}
+  .input-card{padding:18px 16px}
+  main{padding:0 12px 48px}
+}
+@media(max-width:460px){
+  .results-grid{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr}
+  .ref-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="logo">
+      <span class="logo-flag">🇵🇰</span>
+      Pakistan Tax Calculator
+      <span class="logo-sub">/ FBR</span>
+    </div>
+    <span class="fy-badge">FY 2026-27</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Salary Tax Calculator</h1>
+    <div class="hero-meta">
+      <span class="hero-pill"><span class="dot"></span>Finance Bill 2026</span>
+      <span class="hero-pill">8-slab structure</span>
+      <span class="hero-pill">Surcharge abolished</span>
+      <span class="hero-pill">Effective July 1, 2026</span>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <div class="input-card">
+    <div class="input-card-title">Your income details</div>
+    <div class="input-grid">
+      <div class="field">
+        <label>Monthly Gross Salary</label>
+        <div class="input-wrap">
+          <span class="pfx">Rs.</span>
+          <input type="number" id="salary" value="200000" min="0" step="1000" inputmode="numeric" />
+        </div>
+        <p class="field-hint">Enter your gross monthly salary (before any deductions)</p>
+      </div>
+      <div class="field">
+        <label>Annual Bonus (optional)</label>
+        <div class="input-wrap">
+          <span class="pfx">Rs.</span>
+          <input type="number" id="bonus" value="0" min="0" step="1000" inputmode="numeric" />
+        </div>
+        <p class="field-hint">Total performance or other bonus for the year</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-grid">
+    <div class="rc accent">
+      <div class="rc-lbl">Total Annual Tax</div>
+      <div class="rc-val" id="r-anntax">—</div>
+      <div class="rc-sub" id="r-effrate">—% effective rate</div>
+    </div>
+    <div class="rc">
+      <div class="rc-lbl">Monthly Tax Withheld</div>
+      <div class="rc-val" id="r-montax">—</div>
+      <div class="rc-sub">Deducted by employer</div>
+    </div>
+    <div class="rc">
+      <div class="rc-lbl">Monthly Take-Home</div>
+      <div class="rc-val" id="r-monnet">—</div>
+      <div class="rc-sub">Your net monthly pay</div>
+    </div>
+    <div class="rc">
+      <div class="rc-lbl">Net Bonus in Hand</div>
+      <div class="rc-val" id="r-netbonus">—</div>
+      <div class="rc-sub" id="r-bonussub">Enter bonus above</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+
+    <div class="card">
+      <div class="card-title">Progressive slab breakdown</div>
+      <table class="slab-tbl" aria-label="Income tax slab breakdown table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Annual income slab</th>
+            <th>Rate</th>
+            <th>Tax on slab</th>
+          </tr>
+        </thead>
+        <tbody id="slab-tbody"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">Total annual tax</td>
+            <td id="slab-total">—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Income split</div>
+      <div class="donut-wrap">
+        <canvas id="donut" role="img" aria-label="Donut chart showing the proportion of annual income paid as tax versus take-home">Tax and take-home split of your annual income.</canvas>
+        <div class="donut-center">
+          <div class="donut-rate" id="dc-rate">0%</div>
+          <div class="donut-lbl">Effective<br>tax rate</div>
+        </div>
+      </div>
+      <div class="chart-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#01411C"></span>Tax paid</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#9FE1CB;border:1px solid #ccc"></span>Take-home</span>
+      </div>
+      <div class="donut-grid">
+        <div class="donut-stat">
+          <div class="donut-stat-lbl">Annual gross</div>
+          <div class="donut-stat-val" id="dc-gross">—</div>
+        </div>
+        <div class="donut-stat">
+          <div class="donut-stat-lbl">Annual take-home</div>
+          <div class="donut-stat-val" id="dc-net">—</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="savings-card">
+    <div class="card-title">Year-on-year savings vs FY 2025-26</div>
+    <div class="savings-inner">
+      <div class="sav-col">
+        <div class="sav-lbl">Old tax (FY 2025-26)</div>
+        <div class="sav-val sav-muted" id="s-old">—</div>
+        <div class="sav-sub">6 slabs + surcharge</div>
+      </div>
+      <div class="sav-arrow">→</div>
+      <div class="sav-col">
+        <div class="sav-lbl">New tax (FY 2026-27)</div>
+        <div class="sav-val" id="s-new">—</div>
+        <div class="sav-sub">8 slabs, no surcharge</div>
+      </div>
+      <div class="sav-arrow">→</div>
+      <div class="sav-saving-box">
+        <div class="sav-lbl">Annual saving</div>
+        <div class="sav-val sav-green" id="s-save">—</div>
+        <div class="sav-sub" id="s-save-sub">Your relief this year</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ref-section">
+    <div class="card-title">FY 2026-27 tax slab reference (Finance Bill 2026)</div>
+    <div class="ref-grid" id="ref-grid"></div>
+  </div>
+
+  <div class="info-section">
+    <div class="card-title">How this calculator works</div>
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-icon">📊</div>
+        <div class="info-title">Progressive taxation</div>
+        <div class="info-body">Only the income in each bracket is taxed at that bracket's rate — not your entire income. Lower slabs always pay lower rates.</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📅</div>
+        <div class="info-title">Monthly withholding</div>
+        <div class="info-body">Your employer calculates tax on salary-only income (excluding bonus) and deducts it equally across 12 months.</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">💡</div>
+        <div class="info-title">Bonus tax</div>
+        <div class="info-body">Bonus income is added on top of salary. Only the marginal tax on the additional amount is charged — not the flat top rate.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> This calculator is for general informational use only. Tax slabs are based on <strong>Finance Bill 2026</strong> presented on June 12, 2026, and are subject to formal passage by Parliament and official FBR notification before taking effect on July 1, 2026. Results apply to <strong>salaried individuals</strong> (where salary income exceeds 75% of total taxable income). Individual tax situations may differ. Always verify with <a href="https://fbr.gov.pk" target="_blank" rel="noopener noreferrer">FBR.gov.pk</a> or consult a registered tax consultant before filing.
+  </div>
+
+</main>
+
+<footer>
+  <p><strong>Pakistan Salary Tax Calculator · FY 2026-27</strong></p>
+  <p style="margin-top:5px">Slabs per Finance Bill 2026 &nbsp;·&nbsp; Verify at <a href="https://fbr.gov.pk" target="_blank" rel="noopener noreferrer">FBR.gov.pk</a></p>
+  <p style="margin-top:8px;font-size:11px;opacity:.6">Not affiliated with FBR or the Government of Pakistan. For reference only.</p>
+</footer>
+
+<script>
+const SLABS_FY27 = [
+  { min:0,        max:600000,   rate:0,    label:'Up to Rs. 6 Lac',   cum:0 },
+  { min:600000,   max:1200000,  rate:0.01, label:'Rs. 6 – 12 Lac',    cum:0 },
+  { min:1200000,  max:2200000,  rate:0.11, label:'Rs. 12 – 22 Lac',   cum:6000 },
+  { min:2200000,  max:3200000,  rate:0.20, label:'Rs. 22 – 32 Lac',   cum:116000 },
+  { min:3200000,  max:4100000,  rate:0.25, label:'Rs. 32 – 41 Lac',   cum:316000 },
+  { min:4100000,  max:5600000,  rate:0.29, label:'Rs. 41 – 56 Lac',   cum:541000 },
+  { min:5600000,  max:7000000,  rate:0.32, label:'Rs. 56 – 70 Lac',   cum:976000 },
+  { min:7000000,  max:Infinity, rate:0.35, label:'Above Rs. 70 Lac',  cum:1424000 },
+];
+
+const SLABS_FY26 = [
+  { min:0,         max:600000,   rate:0 },
+  { min:600000,    max:1200000,  rate:0.01 },
+  { min:1200000,   max:2200000,  rate:0.11 },
+  { min:2200000,   max:3200000,  rate:0.23 },
+  { min:3200000,   max:4100000,  rate:0.30 },
+  { min:4100000,   max:10000000, rate:0.35 },
+  { min:10000000,  max:Infinity, rate:0.35 },
+];
+
+function calcTax(income, slabs) {
+  let total = 0;
+  const bd = [];
+  for (const s of slabs) {
+    if (income <= s.min) { bd.push({ ...s, taxable:0, tax:0 }); continue; }
+    const top = s.max === Infinity ? income : Math.min(income, s.max);
+    const taxable = top - s.min;
+    const tax = taxable * s.rate;
+    total += tax;
+    bd.push({ ...s, taxable, tax });
+  }
+  return { total, bd };
+}
+
+function calcFY26(income) {
+  const { total: base } = calcTax(income, SLABS_FY26);
+  return income > 10000000 ? base * 1.09 : base;
+}
+
+function fmt(n, short) {
+  n = Math.round(n);
+  if (short) {
+    if (n >= 10000000) return 'Rs. ' + (n/10000000).toFixed(2).replace(/\.?0+$/,'') + ' Cr';
+    if (n >= 100000)   return 'Rs. ' + (n/100000).toFixed(2).replace(/\.?0+$/,'') + ' Lac';
+  }
+  return 'Rs. ' + n.toLocaleString('en-PK');
+}
+
+let chart = null;
+
+function update() {
+  const salary = Math.max(0, parseFloat(document.getElementById('salary').value) || 0);
+  const bonus  = Math.max(0, parseFloat(document.getElementById('bonus').value)  || 0);
+
+  const annSalary = salary * 12;
+  const total = annSalary + bonus;
+
+  const { total: totalTax, bd } = calcTax(total, SLABS_FY27);
+  const { total: salTax } = calcTax(annSalary, SLABS_FY27);
+  const bonusTax = Math.max(0, totalTax - salTax);
+  const effRate = total > 0 ? totalTax / total : 0;
+  const monTax = salTax / 12;
+  const monNet = Math.max(0, salary - monTax);
+  const annNet = Math.max(0, total - totalTax);
+  const fy26Tax = calcFY26(total);
+  const saving = Math.max(0, fy26Tax - totalTax);
+
+  document.getElementById('r-anntax').textContent  = fmt(totalTax, true);
+  document.getElementById('r-effrate').textContent = (effRate*100).toFixed(1) + '% effective rate';
+  document.getElementById('r-montax').textContent  = fmt(monTax, true);
+  document.getElementById('r-monnet').textContent  = fmt(monNet, true);
+
+  if (bonus > 0) {
+    document.getElementById('r-netbonus').textContent = fmt(Math.max(0, bonus - bonusTax), true);
+    document.getElementById('r-bonussub').textContent = 'Tax on bonus: ' + fmt(bonusTax, true);
+  } else {
+    document.getElementById('r-netbonus').textContent = '—';
+    document.getElementById('r-bonussub').textContent = 'Enter annual bonus above';
+  }
+
+  document.getElementById('dc-rate').textContent  = (effRate*100).toFixed(1) + '%';
+  document.getElementById('dc-gross').textContent = fmt(total, true);
+  document.getElementById('dc-net').textContent   = fmt(annNet, true);
+  document.getElementById('slab-total').textContent = fmt(totalTax);
+
+  document.getElementById('s-old').textContent   = fmt(fy26Tax, true);
+  document.getElementById('s-new').textContent   = fmt(totalTax, true);
+  document.getElementById('s-save').textContent  = saving > 0 ? fmt(saving, true) : 'Rs. 0';
+  document.getElementById('s-save-sub').textContent = saving > 0 ? '🎉 Tax relief this year' : 'No change at this income';
+
+  // Active slab index
+  let activeIdx = -1;
+  for (let i = SLABS_FY27.length - 1; i >= 0; i--) {
+    if (total > SLABS_FY27[i].min) { activeIdx = i; break; }
+  }
+
+  // Slab table
+  const tbody = document.getElementById('slab-tbody');
+  tbody.innerHTML = '';
+  bd.forEach((s, i) => {
+    const tr = document.createElement('tr');
+    if (i === activeIdx) tr.className = 'active';
+    tr.innerHTML =
+      '<td>' + s.label + '</td>' +
+      '<td><span class="rate-badge">' + (s.rate*100).toFixed(0) + '%</span></td>' +
+      '<td>' + (total > s.min ? fmt(s.tax) : '—') + '</td>';
+    tbody.appendChild(tr);
+  });
+
+  // Donut
+  const d = [Math.round(totalTax), Math.round(annNet)];
+  if (!chart) {
+    const ctx = document.getElementById('donut').getContext('2d');
+    chart = new Chart(ctx, {
+      type:'doughnut',
+      data:{ datasets:[{ data:d, backgroundColor:['#01411C','#9FE1CB'], borderColor:['#01411C','#9FE1CB'], borderWidth:2, hoverOffset:4 }] },
+      options:{ responsive:true, maintainAspectRatio:false, cutout:'72%', plugins:{
+        legend:{display:false},
+        tooltip:{ callbacks:{ label:(c)=>{ const t=c.dataset.data.reduce((a,b)=>a+b,0); return ' '+fmt(c.parsed,true)+' ('+( t>0?(c.parsed/t*100).toFixed(1):0 )+'%)'; }}}
+      }}
+    });
+  } else {
+    chart.data.datasets[0].data = d;
+    chart.update('none');
+  }
+}
+
+// Build slab reference cards
+(function buildRef(){
+  const COLORS = ['#f0f4ff','#e8f5ef','#fff8e8','#fef3e2','#e8f5ef','#e0f0ff','#f5e8ff','#ffe8e8'];
+  const RATES  = ['0%','1%','11%','20%','25%','29%','32%','35%'];
+  const LABELS = ['Up to Rs. 6 Lac','Rs. 6–12 Lac','Rs. 12–22 Lac','Rs. 22–32 Lac','Rs. 32–41 Lac','Rs. 41–56 Lac','Rs. 56–70 Lac','Above Rs. 70 Lac'];
+  const CUMS   = ['Rs. 0','Rs. 6,000','Rs. 1,16,000','Rs. 3,16,000','Rs. 5,41,000','Rs. 9,76,000','Rs. 14,24,000','Rs. 14,24,000+'];
+  const grid = document.getElementById('ref-grid');
+  SLABS_FY27.forEach((s,i)=>{
+    const div = document.createElement('div');
+    div.className = 'ref-slab';
+    div.style.background = COLORS[i];
+    div.innerHTML =
+      '<div class="ref-slab-range">' + LABELS[i] + '</div>' +
+      '<div class="ref-slab-rate">' + RATES[i] + '</div>' +
+      '<div class="ref-slab-cum">Cumul. tax: ' + CUMS[i] + '</div>';
+    grid.appendChild(div);
+  });
+})();
+
+document.getElementById('salary').addEventListener('input', update);
+document.getElementById('bonus').addEventListener('input', update);
+update();
+</script>
+</body>
+</html>
